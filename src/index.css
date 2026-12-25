@@ -1,0 +1,120 @@
+@import "@fontsource-variable/inter/wght.css";
+@import "@fontsource-variable/jetbrains-mono/wght.css";
+@import "@fontsource-variable/lora/wght.css";
+@import "tailwindcss" source("./");
+
+@theme {
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --font-serif: "Lora Variable", Georgia, serif;
+
+  --color-paper: #f6efe0;
+  --color-ink: #2e2620;
+  --color-wood: #a4683a;
+  --color-lantern: #b3392f;
+  --color-gold: #d9a441;
+  --color-screen: #12161f;
+  --color-raised: #1c2230;
+  --color-mist: #e6eaf2;
+  --color-sky: #4fa8ff;
+
+  --animate-appear: appear 0.2s ease-out;
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+/* Phones in either direction: the bar moves to the bottom. */
+@custom-variant compact {
+  @media (width < 40rem), (height < 32rem) {
+    @slot;
+  }
+}
+
+@custom-variant spread {
+  @media (aspect-ratio > 1) {
+    @slot;
+  }
+}
+
+@layer base {
+  body {
+    background: var(--color-paper);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Gold with a dark inner line, so it shows on light and dark surfaces. */
+  :focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--color-ink);
+  }
+
+  /* Receives focus from code only, when a panel opens. */
+  [tabindex="-1"]:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+}
+
+@layer components {
+  /* Without 3D, fall back to a centered, readable panel. */
+  .panel {
+    scrollbar-color: color-mix(in srgb, currentColor 40%, transparent)
+      transparent;
+    position: absolute;
+    top: var(--projected-top, 4.75rem);
+    left: var(--projected-left, max(1rem, (100% - 60rem) / 2));
+    width: var(--projected-width, min(100% - 2rem, 60rem));
+    height: var(--projected-height, calc(100% - 6rem));
+    clip-path: var(--projected-clip, none);
+    padding-block: var(--projected-curve, 0px);
+  }
+
+  @variant compact {
+    .panel {
+      top: var(--projected-top, 1rem);
+      height: var(--projected-height, calc(100% - 6.25rem));
+    }
+
+    /* On phones the monitor is too small to read on, so its page takes the screen above the bar. */
+    .panel-sheet {
+      top: max(0.5rem, env(safe-area-inset-top));
+      left: 0.5rem;
+      width: calc(100% - 1rem);
+      height: auto;
+      bottom: calc(env(safe-area-inset-bottom) + 4.75rem);
+      clip-path: none;
+      padding-block: 0;
+      border-radius: 0.75rem;
+    }
+  }
+
+  /* Where the bar wraps onto two rows. */
+  @media (width < 34rem) {
+    .panel-sheet {
+      bottom: calc(env(safe-area-inset-bottom) + 7.5rem);
+    }
+  }
+
+  .paper-grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23g)'/%3E%3C/svg%3E");
+  }
+
+  .shoji {
+    background:
+      repeating-linear-gradient(
+        90deg,
+        transparent 0 calc(25% - 6px),
+        var(--color-wood) calc(25% - 6px) 25%
+      ),
+      repeating-linear-gradient(
+        transparent 0 calc(12.5% - 6px),
+        var(--color-wood) calc(12.5% - 6px) 12.5%
+      ),
+      var(--color-paper);
+    border: 14px solid var(--color-wood);
+  }
+}
