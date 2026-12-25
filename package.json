@@ -12,6 +12,7 @@
     "build": "tsc && vite build",
     "preview:lan": "vite preview --host",
     "check": "tsc && oxlint && vitest run",
+    "prop": "node scripts/prop.mjs",
     "size": "node scripts/size-report.mjs"
   },
   "dependencies": {
