@@ -7,7 +7,7 @@ description: Building 3D props for this project with Python scripts in Blender -
 
 One script per model, in `blender/props/` or `blender/room/`. `npm run prop -- <id>` checks it, exports it, renders its contact sheet and compresses it to `public/models/<id>.glb`.
 
-Sizes and parts of each model are in its script's `finish()` call, and positions are in `src/config/sceneObjects.ts`. The `size` there must match the exported model to within 5 mm; `npm run check` tests it, and its order is width, height, depth. Reference images are in `plan/model_references/` and `plan/latest_reference.jpeg`; gather enough before modeling. Shapes are blocky with small beveled edges, and no model has baked sunlight. Match the silhouette, detail and color first; triangle counts are diagnostic, not a reason to simplify a visible feature.
+Sizes and parts of each model are in its script's `finish()` call, and positions are in `src/config/sceneObjects.ts`. The `size` there must match the exported model to within 5 mm; `npm run check` tests it, and its order is width, height, depth. Reference images are in `plan/latest_reference.jpeg` and `plan/model_references/`, a local folder that Git ignores; gather enough before modeling. If that folder doesn't exist or has no reference for the model, ask the developer for one. Shapes are blocky with small beveled edges, and no model has baked sunlight. Match the silhouette, detail and color first; triangle counts are diagnostic, not a reason to simplify a visible feature.
 
 ## Script
 
