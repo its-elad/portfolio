@@ -1,6 +1,6 @@
 import { create } from "zustand";
 
-export type Section = "projects" | "about";
+export type Section = "projects" | "about" | "note";
 
 interface ViewStore {
   view: "loading" | "room" | "opening" | "open" | "closing";
@@ -17,6 +17,7 @@ interface ViewStore {
   orbited: boolean;
   openProjects: (id?: string) => void;
   openAbout: () => void;
+  openNote: () => void;
   goHome: () => void;
   /** Called by the camera when the current movement ends, or loading is done. */
   arrived: () => void;
@@ -60,6 +61,7 @@ export const useViewStore = create<ViewStore>((set) => {
       open("projects");
     },
     openAbout: () => open("about"),
+    openNote: () => open("note"),
     goHome: () =>
       set(({ view }) => ({
         view: view === "opening" || view === "open" ? "closing" : view,

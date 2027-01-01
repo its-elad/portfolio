@@ -18,6 +18,7 @@ export type SceneObjectId =
   | "switch_oled"
   | "monitor"
   | "keyboard"
+  | "sticky_note"
   | "mouse"
   | "mug"
   | "gba"
@@ -85,6 +86,7 @@ export const sceneObjects: SceneObject[] = [
   { id: "switch_oled", model: "models/switch_oled.glb", size: [0.42, 0.2, 0.12], position: [-0.67, DESK, -0.7], rotationY: 0.6 },
   { id: "monitor", model: "models/monitor.glb", size: [1.25, 0.62, 0.22], position: [0.2, DESK, -0.85], required: true, action: "projects" },
   { id: "keyboard", model: "models/keyboard.glb", size: [0.68, 0.065, 0.26], position: [0.06, DESK, -0.47] },
+  { id: "sticky_note", model: "models/sticky_note.glb", size: [0.18, 0.004, 0.18], position: [-0.56, DESK, -0.41], rotationY: 0.4, action: "note" },
   { id: "mouse", model: "models/mouse.glb", size: [0.25, 0.07, 0.26], position: [0.6, DESK, -0.47] },
   { id: "mug", model: "models/mug.glb", size: [0.195, 0.182, 0.143], position: [1.08, DESK, -0.8], rotationY: 0.35 },
   { id: "gba", model: "models/gba.glb", size: [0.3, 0.05, 0.2], position: [1, DESK, -0.5], rotationY: -0.25 },

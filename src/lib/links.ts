@@ -13,6 +13,7 @@ interface Link {
 /** Null means the room, which is also where unknown links lead. */
 export function parseHash(hash: string): Link | null {
   if (hash === "#about") return { section: "about" };
+  if (hash === "#note") return { section: "note" };
   if (hash === "#projects") return { section: "projects" };
   const project = projects.find(({ id }) => hash === `#projects/${id}`);
   return project ? { section: "projects", projectId: project.id } : null;
@@ -39,11 +40,12 @@ export function connectLinks() {
   };
 
   const follow = () => {
-    const { openProjects, openAbout, goHome } = useViewStore.getState();
+    const { openProjects, openAbout, openNote, goHome } = useViewStore.getState();
     const link = parseHash(location.hash);
     following = true;
     if (!link) goHome();
     else if (link.section === "about") openAbout();
+    else if (link.section === "note") openNote();
     else openProjects(link.projectId);
     following = false;
     write("replaceState");

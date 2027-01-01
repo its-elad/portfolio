@@ -218,6 +218,33 @@ describe.each([
     }
   });
 
+  test("the note fits above the quick bar", () => {
+    applyPose(camera, sectionPose("note", aspect, 0.65));
+    for (const point of surfaceOutline("note", aspect)) {
+      project(point);
+      expect(Math.abs(point.clone().project(camera).y)).toBeLessThanOrEqual(0.650001);
+      expect(project(point)).toBeLessThanOrEqual(0.800001);
+    }
+  });
+
+  test("the camera aligns with the rotated note", () => {
+    const note = getObject("sticky_note");
+    const rotation = note.rotationY ?? 0;
+    expect(sectionPose("note", aspect).azimuth).toBeCloseTo(rotation);
+    applyPose(camera, sectionPose("note", aspect));
+    camera.updateMatrixWorld();
+    const corner = (x: number, z: number) =>
+      new Vector3(x * note.size[0] / 2, note.size[1], z * note.size[2] / 2)
+        .applyAxisAngle(new Vector3(0, 1, 0), rotation)
+        .add(new Vector3(...note.position))
+        .project(camera);
+    const topLeft = corner(-1, -1);
+    const topRight = corner(1, -1);
+    const bottomLeft = corner(-1, 1);
+    expect(topLeft.y).toBeCloseTo(topRight.y, 3);
+    expect(topLeft.x).toBeCloseTo(bottomLeft.x, 3);
+  });
+
   test.each(["projects", "about"] as const)("%s fits and projects to its exact overlay bounds", (section) => {
     applyPose(camera, sectionPose(section, aspect));
     const points = surfaceOutline(section, aspect);

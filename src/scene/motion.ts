@@ -7,7 +7,7 @@ import { openBook } from "./camera.ts";
 const { lerp, smootherstep } = MathUtils;
 
 /** Seconds from the room view to each section. */
-export const durations: Record<Section, number> = { projects: 0.9, about: 1.6 };
+export const durations: Record<Section, number> = { projects: 0.9, about: 1.6, note: 0.9 };
 
 /**
  * How far the current section is open, from 0 to 1. The camera, chair and book

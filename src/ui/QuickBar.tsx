@@ -1,5 +1,6 @@
 import type { FocusEvent } from "react";
 import { phases, timeOfDay } from "../config/timeOfDay.ts";
+import { noteLines } from "../content/note.ts";
 import { profile } from "../content/profile.ts";
 import { useTimeStore } from "../state/useTimeStore.ts";
 import {
@@ -20,7 +21,7 @@ function SectionButton({
   label: string;
 }) {
   const isCurrent = useViewStore((state) => targetSection(state) === section);
-  const { openProjects, openAbout } = useViewStore.getState();
+  const { openProjects, openAbout, openNote } = useViewStore.getState();
   const showFocus = ({ currentTarget }: FocusEvent) => {
     if (currentTarget.matches(":focus-visible"))
       useViewStore.setState({ focused: section });
@@ -30,7 +31,11 @@ function SectionButton({
       type="button"
       id={`open-${section}`}
       aria-current={isCurrent || undefined}
-      onClick={() => (section === "projects" ? openProjects() : openAbout())}
+      onClick={() => {
+        if (section === "projects") openProjects();
+        else if (section === "about") openAbout();
+        else openNote();
+      }}
       onFocus={showFocus}
       onBlur={() => useViewStore.setState({ focused: null })}
       className={`${item} relative after:absolute after:inset-x-4 after:bottom-1 after:h-[3px] after:rounded-full after:bg-gold after:opacity-0 aria-[current]:after:opacity-100`}
@@ -77,6 +82,7 @@ export function QuickBar() {
   const phase = useTimeStore((state) => state.phase);
   const { bar, barText } = timeOfDay[phase];
   const section = useViewStore(targetSection);
+  const noteOpen = useViewStore(({ view, section }) => view === "open" && section === "note");
   const canReset = useViewStore(({ orbited }) => orbited) || section !== null;
 
   const reset = () => {
@@ -91,9 +97,11 @@ export function QuickBar() {
       style={{ backgroundColor: bar, color: barText }}
       className="absolute z-10 bottom-[calc(env(safe-area-inset-bottom)+0.75rem)] left-1/2 flex w-max max-w-[calc(100%-1.5rem)] -translate-x-1/2 flex-wrap items-center justify-center rounded-3xl p-1 font-medium shadow-lg shadow-black/10 backdrop-blur-md transition-colors duration-500 max-[34rem]:flex-col"
     >
-      <div className="flex touch-manipulation items-center">
+      <div className="sr-only" role="status">{noteOpen ? `Note: ${noteLines.join(" ")}` : ""}</div>
+      <div className="flex max-w-full touch-manipulation flex-wrap items-center justify-center">
         <SectionButton section="about" label="About" />
         <SectionButton section="projects" label="Projects" />
+        <SectionButton section="note" label="Note" />
         {profile.resumePath && (
           <a
             href={import.meta.env.BASE_URL + profile.resumePath}

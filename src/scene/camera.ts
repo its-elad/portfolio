@@ -115,9 +115,20 @@ const bookPaper: Surface = {
   center: openBook.center.clone().addScaledVector(axes(openBook).toCamera, -0.0013),
 };
 
+const note = getObject("sticky_note");
+const noteSurface: Surface = {
+  center: new Vector3(...note.position).add(new Vector3(0, note.size[1], 0)),
+  width: note.size[0],
+  height: note.size[2],
+  azimuth: note.rotationY ?? 0,
+  elevation: degToRad(89.9),
+  fill: 0.8,
+};
+
 /** Portrait windows show only the right page of the book. */
 function getSurface(section: Section, aspect: number): Surface {
   if (section === "projects") return screen;
+  if (section === "note") return noteSurface;
   if (aspect > 1) return bookPaper;
   const width = bookPaper.width / 2;
   const center = bookPaper.center

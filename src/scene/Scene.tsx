@@ -11,6 +11,7 @@ import { Chair } from "./props/Chair.tsx";
 import { HeroBook } from "./props/HeroBook.tsx";
 import { Branch, Cat, Lantern, Monitor } from "./props/idle.tsx";
 import { SwitchOLED } from "./props/SwitchOLED.tsx";
+import { StickyNote } from "./props/StickyNote.tsx";
 
 const moving: Partial<Record<SceneObjectId, typeof Prop>> = {
   branch: Branch,
@@ -20,6 +21,7 @@ const moving: Partial<Record<SceneObjectId, typeof Prop>> = {
   lantern: Lantern,
   monitor: Monitor,
   switch_oled: SwitchOLED,
+  sticky_note: StickyNote,
 };
 
 export function Scene() {

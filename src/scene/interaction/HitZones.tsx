@@ -3,8 +3,8 @@ import { sceneObjects } from "../../config/sceneObjects.ts";
 import { isTouch } from "../../lib/device.ts";
 import { useViewStore, type Section } from "../../state/useViewStore.ts";
 
-const zones = sceneObjects.flatMap(({ action, size, position: [x, y, z] }) =>
-  action ? [{ action, size, position: [x, y + size[1] / 2, z] as const }] : [],
+const zones = sceneObjects.flatMap(({ action, size, rotationY, position: [x, y, z] }) =>
+  action ? [{ action, size, rotationY, position: [x, y + size[1] / 2, z] as const }] : [],
 );
 
 /** Where zones overlap, the one whose center is nearest the pointer wins. */
@@ -23,12 +23,13 @@ export function HitZones() {
   if (!isRoom) return null;
 
   const [scale, smallest] = isTouch() ? [1.8, 0.5] : [1.3, 0.15]; // m, 0.5 is about 44 px on a phone
-  const { openProjects, openAbout } = useViewStore.getState();
+  const { openProjects, openAbout, openNote } = useViewStore.getState();
 
-  return zones.map(({ action, size, position }) => (
+  return zones.map(({ action, size, rotationY, position }) => (
     <mesh
       key={action}
       position={[...position]}
+      rotation-y={rotationY ?? 0}
       userData={{ action }}
       visible={false}
       onPointerMove={(event) => {
@@ -39,8 +40,10 @@ export function HitZones() {
       onPointerOut={() => useViewStore.setState({ hovered: null })}
       onClick={(event) => {
         event.stopPropagation();
-        if (nearestAction(event) === "projects") openProjects();
-        else openAbout();
+        const action = nearestAction(event);
+        if (action === "projects") openProjects();
+        else if (action === "about") openAbout();
+        else openNote();
       }}
     >
       <boxGeometry

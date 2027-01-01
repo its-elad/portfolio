@@ -270,6 +270,7 @@ COLORS = {
     "manga_face": "#C99A6B",
     "manga_mint": "#6FC5A6",
     "manga_navy": "#38466E",
+    "sticky_note": "#F6E488",
 }
 
 

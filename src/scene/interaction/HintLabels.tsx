@@ -5,7 +5,7 @@ import { isTouch } from "../../lib/device.ts";
 import { useViewStore } from "../../state/useViewStore.ts";
 
 const INTRO = 4000; // ms
-const names = { projects: "Projects", about: "About Me" };
+const names = { projects: "Projects", about: "About Me", note: "Note" };
 
 /** Names the clickable objects: on hover and focus, and at first on touch. */
 export function HintLabels() {

@@ -261,7 +261,7 @@ export function CameraRig() {
       size.width,
       size.height,
     );
-    if (!section || motion.progress !== 1) return;
+    if (!section || section === "note" || motion.progress !== 1) return;
     const key = `${section}:${size.width}:${size.height}:${perspective.zoom}:${clearance.current.limit}`;
     if (lastProjection.current === key) return;
     const container = canvas.closest("main");

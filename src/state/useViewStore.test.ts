@@ -1,7 +1,7 @@
 import { beforeEach, expect, test } from "vitest";
 import { useViewStore } from "./useViewStore.ts";
 
-const { openProjects, openAbout, goHome, arrived } = useViewStore.getState();
+const { openProjects, openAbout, openNote, goHome, arrived } = useViewStore.getState();
 const now = () => {
   const { view, section } = useViewStore.getState();
   return section ? `${view} ${section}` : view;
@@ -31,6 +31,20 @@ test("switching section passes through the room", () => {
   expect(now()).toBe("closing projects");
   arrived();
   expect(now()).toBe("opening about");
+});
+
+test("the note can open, close and switch to another section", () => {
+  arrived();
+  openNote();
+  arrived();
+  expect(now()).toBe("open note");
+  openAbout();
+  expect(now()).toBe("closing note");
+  arrived();
+  expect(now()).toBe("opening about");
+  goHome();
+  arrived();
+  expect(now()).toBe("room");
 });
 
 test("the latest request during a movement wins", () => {

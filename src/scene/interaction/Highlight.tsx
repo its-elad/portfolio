@@ -34,7 +34,7 @@ function Highlight({ action, ...glow }: {
 
 export function Highlights() {
   return sceneObjects.map(({ id, action, size: [width, height, depth], position: [x, y, z] }) =>
-    action && (
+    action && action !== "note" && (
       <Highlight
         key={id}
         action={action}

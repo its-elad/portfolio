@@ -1,6 +1,6 @@
 # dev-portfolio
 
-A portfolio site set in a small 3D Japanese study. The monitor opens the projects and a book on the shelf opens the About page. Built with React, Three.js (React Three Fiber), Zustand and Tailwind.
+A portfolio site set in a small 3D Japanese study. The monitor opens the projects, a book opens the About page, and a desk note can be read up close. Built with React, Three.js (React Three Fiber), Zustand and Tailwind.
 
 ## Run it
 
@@ -24,6 +24,7 @@ Add `?debug` to the address to see the frame rate, draw calls and triangles, and
 |---|---|
 | Name, title, bio, tech stack, availability, links | [`src/content/profile.ts`](src/content/profile.ts) |
 | Projects | [`src/content/projects.ts`](src/content/projects.ts), with screenshots in `public/projects/` |
+| Desk note (one string per line) | [`src/content/note.ts`](src/content/note.ts) |
 | Tab title and page description | [`src/content/site.ts`](src/content/site.ts) |
 | Resume | Replace `public/resume.pdf` |
 | Where things stand in the room | [`src/config/sceneObjects.ts`](src/config/sceneObjects.ts) |
