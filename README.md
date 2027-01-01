@@ -18,6 +18,10 @@ Needs Node.js 24.
 
 Add `?debug` to the address to see the frame rate, draw calls and triangles, and to try the white Switch dock.
 
+## Deploy
+
+In the repository settings, set Pages > Build and deployment > Source to **GitHub Actions**. Pushes to `main` then build and deploy the site.
+
 ## Edit it
 
 | To change | Edit |
