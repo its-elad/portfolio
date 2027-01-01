@@ -6,13 +6,13 @@
 
 An interactive 3D Japanese study room that presents Elad's fullstack work. React, Three.js and Blender scripts, built as static files.
 
-What's left to do is in [plan/README.md](../plan/README.md).
+What's left to do is in [plan/README.md](plan/README.md).
 
 ## Rules
 
-- Don't commit or push without Elad's approval.
+- Don't commit or push without approval.
 - Keep the exact package versions in `package.json`. Ask before adding, upgrading or replacing a package.
-- Mark sample content with `TODO(content)`. Everything Elad edits lives in `src/content/`.
+- Mark sample content with `TODO(content)`.
 - When a decision changes what's left to do, update `plan/README.md`.
 - For models, use the `blender-assets` skill. For code in `src/scene/`, use `scene-conventions`.
 

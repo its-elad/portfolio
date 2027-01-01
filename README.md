@@ -40,3 +40,13 @@ Each model is a Python script in `blender/props/` or `blender/room/`. The compre
 2. Run `npm run prop -- <id>`, for example `npm run prop -- mug`.
 
 What's left to do is in [`plan/README.md`](plan/README.md).
+
+
+
+## Third-Party Intellectual Property
+
+All third-party names, trademarks, logos, characters, designs, product names, and other intellectual property referenced in this project belong to their respective owners.
+
+References to third-party intellectual property are provided for identification, descriptive, educational, or illustrative purposes only. This project is independent and is not affiliated with, sponsored by, or endorsed by any third-party rights holders unless explicitly stated otherwise.
+
+No ownership of third-party intellectual property is claimed or implied.

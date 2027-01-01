@@ -25,7 +25,6 @@ dist-ssr
 
 # Project
 .env.local
-references
 blender/output
 plan/model_references/
 __pycache__
