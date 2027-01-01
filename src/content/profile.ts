@@ -3,37 +3,40 @@ export interface Profile {
   title: string;
   /** One entry per paragraph. */
   bio: string[];
-  availability: string;
+  availability?: string;
   stack: { group: string; items: string[] }[];
-  links: { github: string; linkedin: string; email: string };
+  links: { github?: string; linkedin?: string; email?: string };
   /** Path in public/. */
-  resumePath: string;
+  resumePath?: string;
 }
 
 // TODO(content): everything below is sample text
 export const profile: Profile = {
   name: "Elad",
-  title: "Fullstack Developer",
+  title: "Fullstack Engineer",
   bio: [
-    "Sample biography. I build web products from the database to the last pixel, and I like the part in the middle where the two have to agree with each other.",
-    "Most of my work is in TypeScript. I care about interfaces that explain themselves, services that fail politely, and code the next person can change without fear.",
-    "Away from the keyboard you can find me reading, building small models, or looking after a slowly growing collection of plants.",
+    "I’ve spent 5+ years in software engineering, working across full-stack, DevOps, and data.",
+    "I hold a BSc in Computer Science and enjoy building applications end to end",
+    // keep the next line
+    "Away from the keyboard you can find me reading, building small models, playing videogames, or planning my next trip to Japan.",
   ],
-  availability:
-    "Sample availability: open to fullstack roles, remote or hybrid.",
+  availability: undefined,
   stack: [
     {
       group: "Frontend",
-      items: ["TypeScript", "React", "Three.js", "Tailwind CSS"],
+      items: ["TypeScript", "Next.js", "React", "CSS", "MUI"],
     },
-    { group: "Backend", items: ["Node.js", "Python", "REST", "GraphQL"] },
-    { group: "Data", items: ["PostgreSQL", "Redis"] },
-    { group: "Tools", items: ["Git", "Docker", "GitHub Actions", "Vitest"] },
+    { group: "Backend", items: ["Python", "NestJS", "REST"] },
+    {
+      group: "Data",
+      items: ["SQL", "Trino", "PostgreSQL", "Redis", "MongoDB"],
+    },
+    { group: "Tools", items: ["K8s", "Docker", "Git"] },
   ],
   links: {
     github: "https://github.com/its-elad",
-    linkedin: "https://www.linkedin.com/",
-    email: "hello@example.com",
+    linkedin: undefined,
+    email: undefined,
   },
-  resumePath: "resume.pdf",
+  resumePath: undefined,
 };

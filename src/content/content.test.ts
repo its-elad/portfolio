@@ -23,8 +23,9 @@ test.each(projects)("$id is complete", (project) => {
 });
 
 test("the profile's links work", () => {
-  expect(isPublicFile(profile.resumePath)).toBe(true);
-  expect(profile.links.github).toMatch(/^https:\/\//);
-  expect(profile.links.linkedin).toMatch(/^https:\/\//);
-  expect(profile.links.email).toMatch(/^\S+@\S+$/);
+  if (profile.resumePath) expect(isPublicFile(profile.resumePath)).toBe(true);
+  if (profile.links.github) expect(profile.links.github).toMatch(/^https:\/\//);
+  if (profile.links.linkedin)
+    expect(profile.links.linkedin).toMatch(/^https:\/\//);
+  if (profile.links.email) expect(profile.links.email).toMatch(/^\S+@\S+$/);
 });

@@ -12,8 +12,8 @@ How to run and edit the site is in the [main README](../README.md). Design detai
 
 | Item | Where it goes |
 |---|---|
-| [ ] Projects: title, pitch, role, year, tech, 2 to 4 highlights, demo and GitHub links | `src/content/projects.ts` |
-| [ ] Project screenshots (16:9), with short descriptions | `public/projects/` |
+| [x] Projects: title, pitch, role, year, tech, 2 to 4 highlights, demo and GitHub links | `src/content/projects.ts` |
+| [x] SQL Lineage screenshots (16:9), with short descriptions. The other projects need none | `public/projects/`, `src/content/projects.ts` |
 | [ ] Bio, professional title, tech stack and availability | `src/content/profile.ts` |
 | [ ] GitHub, LinkedIn and email | `src/content/profile.ts` |
 | [ ] Resume | `public/resume.pdf` |
@@ -33,11 +33,12 @@ Before publishing a resume, remove any home address or phone number that should 
 - Add a share image.
 - Check loading on a phone over mobile data.
 - Check the repo and resume for private details before making them public.
+- Once the repo is public, add its `githubUrl` to the portfolio entry in `src/content/projects.ts`.
 - The models are authorized voxel designs.
 
 ## Options
 
-**Editable book titles.** Draw spine titles and colors from a `src/content/shelf.ts` file, so a book changes without Blender. Today the spines are part of the models. The books are Harry Potter, The Inheritance Cycle, Fourth Wing and the Frieren manga.
+**Editable book titles.** Draw spine titles and colors from a `src/content/shelf.ts` file, so a book changes without Blender. Today the spines are part of the models.
 
 **Change a look**
 

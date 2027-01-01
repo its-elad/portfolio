@@ -57,8 +57,12 @@ export function BookPages() {
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
-            <Heading>Availability</Heading>
-            <p>{availability}</p>
+            {availability && (
+              <>
+                <Heading>Availability</Heading>
+                <p>{availability}</p>
+              </>
+            )}
             <p aria-hidden="true" className={`${pageNumber} text-right`}>
               1
             </p>
@@ -76,22 +80,30 @@ export function BookPages() {
             </dl>
             <Heading>Find Me</Heading>
             <ul className="flex flex-wrap gap-x-6">
-              <li>
-                <InkLink href={links.github} label="GitHub" />
-              </li>
-              <li>
-                <InkLink href={links.linkedin} label="LinkedIn" />
-              </li>
-              <li>
-                <CopyEmail email={links.email} />
-              </li>
-              <li>
-                <InkLink
-                  href={import.meta.env.BASE_URL + resumePath}
-                  label="Resume"
-                  note="PDF, opens in a new tab"
-                />
-              </li>
+              {links.github && (
+                <li>
+                  <InkLink href={links.github} label="GitHub" />
+                </li>
+              )}
+              {links.linkedin && (
+                <li>
+                  <InkLink href={links.linkedin} label="LinkedIn" />
+                </li>
+              )}
+              {links.email && (
+                <li>
+                  <CopyEmail email={links.email} />
+                </li>
+              )}
+              {resumePath && (
+                <li>
+                  <InkLink
+                    href={import.meta.env.BASE_URL + resumePath}
+                    label="Resume"
+                    note="PDF, opens in a new tab"
+                  />
+                </li>
+              )}
             </ul>
             <p aria-hidden="true" className={pageNumber}>
               2

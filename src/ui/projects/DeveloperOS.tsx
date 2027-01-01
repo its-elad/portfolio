@@ -26,21 +26,6 @@ export function DeveloperOS() {
   const swipe = useRef({ x: 0, y: 0 });
 
   useEffect(() => {
-    if (!isOpen) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      // Alt and arrow is the browser's own Back.
-      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey)
-        return;
-      if (event.key === "ArrowLeft") step(index, -1);
-      else if (event.key === "ArrowRight") step(index, 1);
-      else return;
-      event.preventDefault();
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [isOpen, index]);
-
-  useEffect(() => {
     page.current?.scrollTo(0, 0);
     const tab = tabs.current?.children[index] as HTMLElement | undefined;
     tabs.current?.scrollTo({ left: (tab?.offsetLeft ?? 0) - 48 });
@@ -89,9 +74,6 @@ export function DeveloperOS() {
               </li>
             ))}
           </ul>
-          <p className="hidden p-4 font-mono text-sm text-mist/70 @2xl:pointer-fine:block">
-            ← → switch
-          </p>
         </nav>
 
         <article

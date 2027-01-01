@@ -89,19 +89,21 @@ export function QuickBar() {
     <nav
       aria-label="Quick access"
       style={{ backgroundColor: bar, color: barText }}
-      className="absolute z-10 right-[max(0.75rem,env(safe-area-inset-right))] bottom-[calc(env(safe-area-inset-bottom)+0.75rem)] flex w-max max-w-[calc(100%-1.5rem)] flex-wrap items-center justify-center rounded-3xl p-1 font-medium shadow-lg shadow-black/10 backdrop-blur-md transition-colors duration-500 compact:right-auto compact:left-1/2 compact:-translate-x-1/2 max-[34rem]:flex-col"
+      className="absolute z-10 bottom-[calc(env(safe-area-inset-bottom)+0.75rem)] left-1/2 flex w-max max-w-[calc(100%-1.5rem)] -translate-x-1/2 flex-wrap items-center justify-center rounded-3xl p-1 font-medium shadow-lg shadow-black/10 backdrop-blur-md transition-colors duration-500 max-[34rem]:flex-col"
     >
       <div className="flex touch-manipulation items-center">
         <SectionButton section="about" label="About" />
         <SectionButton section="projects" label="Projects" />
-        <a
-          href={import.meta.env.BASE_URL + profile.resumePath}
-          target="_blank"
-          rel="noreferrer"
-          className={item}
-        >
-          Resume<span className="sr-only"> (PDF, opens in a new tab)</span>
-        </a>
+        {profile.resumePath && (
+          <a
+            href={import.meta.env.BASE_URL + profile.resumePath}
+            target="_blank"
+            rel="noreferrer"
+            className={item}
+          >
+            Resume<span className="sr-only"> (PDF, opens in a new tab)</span>
+          </a>
+        )}
         {canReset && (
           <button
             type="button"
